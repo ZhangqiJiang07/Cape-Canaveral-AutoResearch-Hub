@@ -1,0 +1,3 @@
+# local: rules
+
+Test fixture.

@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:                            # the oldest Python supported, and the newest
+        include:
+          - {os: ubuntu-22.04, python: "3.9"}    # GitHub has no Python 3.9 for the newest Ubuntu
+          - {os: macos-latest, python: "3.14"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s tests -t .

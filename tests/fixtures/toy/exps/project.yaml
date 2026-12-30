@@ -1,0 +1,7 @@
+# The toy project for cape's own acceptance runs (tests/toy.py fills in the paths).
+area: canaveral
+project: toy
+main_branch: main
+default_cluster: local
+clusters:
+  local: {code_dir: "{{CODE_DIR}}", data_root: "{{DATA_ROOT}}", default_env: system-python}

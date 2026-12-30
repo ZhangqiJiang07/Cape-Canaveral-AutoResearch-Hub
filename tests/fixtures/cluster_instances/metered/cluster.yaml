@@ -1,0 +1,7 @@
+# A local cluster that charges: 1 CPUh per hour of a job, so budgets can be tested without a real cluster.
+driver: local
+slots: 2
+cost_unit: CPUh
+rate: 1
+free_lane: []
+free_slots: 2

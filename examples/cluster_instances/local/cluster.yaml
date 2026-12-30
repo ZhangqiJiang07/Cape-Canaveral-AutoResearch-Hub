@@ -1,0 +1,6 @@
+# A cluster that is this machine: each job is a background process here, in a read-only snapshot of its commit.
+# To use it, copy this folder to ~/.cape/cluster_instances/local/. Jobs cost CPU-hours of wall time, and nothing else.
+driver: local
+slots: 2              # at most this many jobs at once
+cost_unit: CPUh
+rate: 1               # CPU-hours charged per hour a job runs; budgets count it (without it, every job costs 0)

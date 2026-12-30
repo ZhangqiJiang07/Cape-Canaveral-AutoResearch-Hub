@@ -1,0 +1,18 @@
+# <the cluster's full name> (Slurm). What agents must know when their runs go here: RULES.md.
+# Replace every <...>, and delete the optional lines this cluster does not need.
+driver: slurm
+ssh_host: <host or alias used with ssh>
+python: <full path of python3 there; compute nodes must have it too>
+runner: ~/tools/cape/cape_run.py
+slots: <how many of the user's jobs may run at once; at least 2 to send rovers, one is kept for the mainline>
+partition: <partition>                      # optional: without it, the cluster's default
+default_time: "01:00:00"                    # for a run submitted without --time
+max_time: "<longest job, D-HH:MM:SS>"
+cost_unit: <the cluster's unit; GPUh if it charges nothing>
+gpus: {<model exactly as Slurm names it>: <price of one GPU-hour; 1 if it charges nothing>}
+cpus_with_gpus: no                          # optional: only if CPUs come with the GPUs and must not be asked for
+free_lane: ["--qos=<name>"]                 # optional: the options that send a job to a free, preemptible queue
+free_slots: <jobs at once in that queue>    # optional: with free_lane
+sbatch: ["<option>"]                        # optional: an option every job here needs
+env_init:                                   # optional: shell lines before every job; {data_root} is filled in
+  - <such as: source /etc/profile.d/lmod.sh>

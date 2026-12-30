@@ -1,0 +1,3 @@
+# What this research loop needs to run. launch refuses to start a rover if any of it is missing.
+# skills: only the lab's operating guide; this loop has no skills of its own.
+skills: [cape-lab-infra]

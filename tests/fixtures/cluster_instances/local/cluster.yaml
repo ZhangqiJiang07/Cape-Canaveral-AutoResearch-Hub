@@ -1,0 +1,4 @@
+# The local driver: jobs run as background processes on this machine. For tests and the toy project.
+driver: local
+slots: 2
+cost_unit: CPUh

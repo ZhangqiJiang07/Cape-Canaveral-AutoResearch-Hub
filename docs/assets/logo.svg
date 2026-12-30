@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Cape Canaveral: a rocket leaving the letter C">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26376b"/><stop offset="1" stop-color="#111a38"/></linearGradient>
+    <linearGradient id="c" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/>
+  <g transform="translate(64 64) scale(1.18) translate(-65 -64)">
+  <!-- the C: the mainline, open where the rocket leaves -->
+  <path d="M76.1 26.9 A39 39 0 1 0 93.0 90.1" fill="none" stroke="url(#c)" stroke-width="12" stroke-linecap="round"/>
+  <!-- the rocket, drawn pointing up, then turned -->
+  <g transform="translate(74 54) rotate(45) scale(.96)">
+    <path d="M-6 19 Q-7 29 0 40 Q7 29 6 19 Z" fill="#fb923c"/>
+    <path d="M-3 19 Q-3.500 25 0 31 Q3.500 25 3 19 Z" fill="#facc15"/>
+    <path d="M-9 4 L-17 15 L-16 22 L-8 17 Z M9 4 L17 15 L16 22 L8 17 Z" fill="#fb923c"/>
+    <path d="M0 -36 C10 -25 12 -8 8 19 L-8 19 C-12 -8 -10 -25 0 -36 Z" fill="#f8fafc"/>
+    <circle cy="-9" r="5" fill="#1c2a52" stroke="#60a5fa" stroke-width="2.500"/>
+  </g>
+  </g>
+</svg>

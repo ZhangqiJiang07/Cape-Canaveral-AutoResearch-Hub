@@ -1,0 +1,41 @@
+# exps/project.yaml: this project's settings for cape (format: cape/config.py and cape/lab_infra/records/model.py).
+# Written by `cape init`. Replace every value that says "FILL: ..."; until then, `cape init` and `cape exps check` list what is left.
+
+# The project's name is area/project: used in the title of exps/INDEX.md and in this machine's registry (~/.cape/projects.json).
+area: "FILL: the project's field or group, one word, such as vision"
+project: {{project}}
+
+main_branch: {{main_branch}}          # the mainline's branch: it commits here; rovers set out from it and are caught into it
+default_cluster: {{cluster}}          # the cluster `cape submit` uses without --cluster
+
+# Where this project lives on each cluster. Each entry goes as it is to the cluster's driver (see ~/.cape/cluster_instances/<name>/cluster.yaml).
+#   code_dir     the git checkout of the project's code on the cluster (cape makes a read-only snapshot from it for each commit it runs)
+#   data_root    the data root on the cluster: input data in <data_root>/data/ (laid out like data/ in this repository), each run
+#                in <data_root>/runs/<run_id>/. A job gets it as the environment variable DATA_ROOT; code reads data only through it
+#   default_env  the name in exps/ENV.md of the environment to use on this cluster (`cape submit --env` picks another for one run)
+#   optional: default_gpu (the GPU model used without --gpu);
+#             origin (the URL the cluster clones from, only if it differs from this checkout's origin, such as when that uses a host alias)
+clusters:
+  {{cluster}}: {code_dir: "FILL: directory for the project's code on the cluster, such as ~/myproject", data_root: "FILL: directory for data and runs on the cluster, such as /projects/<your directory>/myproject", default_env: {{env}}}
+
+# What `cape exps clean` keeps in each run directory of an ended experiment besides the records (globs relative to the run
+# directory; "dir/" is a whole subdirectory). [] keeps only the records. Example: ["checkpoints/best/", "eval/"]
+retention_keep: []
+
+# Optional: if the work has stages, each experiment belongs to one (`cape exps new --stage`) and its exp_id starts with the stage's prefix.
+# stages: [pretrain, post_train]
+# id_prefix: {pretrain: pre, post_train: post}
+
+# Optional: environment variables for every job (values can use placeholders such as {data_root} and {run_dir}).
+# env: {HF_HOME: "{data_root}/.cache/hf"}
+# Also point an experiment tracker to a place jobs can write, such as WANDB_DIR: "{data_root}/wandb" for W&B (a job's working
+# directory is a read-only code snapshot).
+# The tracker's switch lives only here and is off by default; the project's code reads only this variable, for example
+# WANDB_MODE: disabled. An experiment whose plan says so turns it on in its command.
+
+# Optional: environment variables only for rovers' jobs, over those of the same name in env:. cape reads them from main, so a
+# rover cannot change them. Rovers do not use the tracker: if env: already turns it off you can leave this out, or make sure with:
+# rover_env: {WANDB_MODE: disabled}
+
+# Optional: the agent `cape launch` uses without --agent / --model.
+# default_agent: {agent: codex, model: <model name>}

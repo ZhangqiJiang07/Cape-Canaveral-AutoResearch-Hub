@@ -1,0 +1,11 @@
+#!/bin/sh
+# cape from this repository. Installed as a symbolic link (~/.local/bin/cape → here, see README "Install");
+# launch and wake also put this directory first on a rover agent's PATH.
+src="$0"
+while [ -L "$src" ]; do                       # follow the link(s) back to this file
+    dir="$(dirname "$src")"
+    src="$(readlink "$src")"
+    case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+done
+here="$(cd "$(dirname "$src")/.." && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m cape "$@"
